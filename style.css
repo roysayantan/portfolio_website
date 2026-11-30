@@ -1,58 +1,62 @@
-/* General Style */
-
+/* 1. General styles */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
+    margin: 0;
     background-color: #080808;
     color: #ffffff;
     font-family: Arial, sans-serif;
     line-height: 1.6;
 }
 
+h1, h2, h3, p {
+    margin: 0 0 12px;
+}
+
+p {
+    color: #c7c7c7;
+}
+
+a {
+    color: #ff668f;
+}
+
 .container {
-    width: 80%;
+    width: 90%;
     max-width: 1100px;
-    margin: auto;
+    margin: 0 auto;
 }
 
 section {
-    padding: 90px 0;
+    padding: 70px 0;
+}
+
+.alternate {
+    background-color: #111111;
 }
 
 .section-title {
     text-align: center;
-    font-size: 36px;
-    margin-bottom: 40px;
+    font-size: 32px;
+    margin-bottom: 30px;
 }
 
-span {
-    color: #ff004f;
-}
-
-a {
-    color: inherit;
-}
-
-
-/* Navigation */
-
-nav {
-    background-color: #111111;
-    position: fixed;
+/* 2. Navigation */
+header {
+    position: sticky;
     top: 0;
-    width: 100%;
-    z-index: 1000;
+    background-color: #111111;
+    z-index: 10;
 }
 
-.nav-container {
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -60,318 +64,199 @@ nav {
 }
 
 .logo {
-    color: #ff004f;
-    font-size: 28px;
-}
-
-nav ul {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    list-style: none;
-}
-
-nav ul li a {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff668f;
     text-decoration: none;
-    font-size: 17px;
 }
 
-nav ul li a:hover {
-    color: #ff004f;
+#menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.menu-button,
-.close-button {
-    display: none;
-    background: none;
-    border: none;
+#menu a {
     color: white;
-    font-size: 25px;
+    text-decoration: none;
+}
+
+#menu a:hover, #menu a:focus-visible {
+    color: #ff668f;
+}
+
+#menu-button {
+    display: none;
+    padding: 8px 14px;
+    border: 1px solid #ff668f;
+    border-radius: 5px;
+    background-color: #111111;
+    color: white;
+    font: inherit;
     cursor: pointer;
 }
 
-
-/* Home Section */
-
+/* 3. Home and buttons */
 .home {
-    min-height: 100vh;
+    min-height: 75vh;
     display: flex;
     align-items: center;
 }
 
-.home-content {
-    padding-top: 70px;
+.home h1 {
+    font-size: 58px;
+    line-height: 1.2;
 }
 
-.home-content h1 {
-    font-size: 60px;
-    margin: 10px 0;
+.home h1 span, .intro {
+    color: #ff668f;
 }
 
-.home-content h2 {
-    color: #cccccc;
-    margin-bottom: 20px;
-}
-
-.home-content p {
+.home p {
     max-width: 650px;
-    color: #b5b5b5;
     font-size: 18px;
 }
 
 .button {
     display: inline-block;
-    margin-top: 25px;
-    background-color: #ff004f;
-    color: white;
-    text-decoration: none;
-    padding: 12px 25px;
+    margin: 12px 10px 0 0;
+    padding: 10px 20px;
+    border: 1px solid #ff668f;
     border-radius: 5px;
+    background-color: #ff668f;
+    color: #080808;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .button:hover {
-    background-color: #d90043;
+    background-color: #ff8bab;
+    color: #080808;
 }
 
-
-/* About Section */
-
-#about,
-#education,
-#certificates {
-    background-color: #111111;
+.outline {
+    background-color: transparent;
+    color: #ff668f;
 }
 
+/* 4. About */
 .about-content {
     display: flex;
     align-items: center;
-    gap: 50px;
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-.about-image {
-    width: 35%;
-}
-
-.about-image img {
-    width: 100%;
+.profile-photo {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
     border-radius: 10px;
 }
 
-.about-text {
-    width: 65%;
-}
-
-.about-text p {
-    color: #b5b5b5;
-    margin-bottom: 15px;
-}
-
-
-/* Skill and Project Cards */
-
-.card-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.card,
-.project-card {
-    background-color: #1d1d1d;
-    padding: 30px;
-    border-radius: 8px;
-    transition: transform 0.3s;
-}
-
-.card:hover,
-.project-card:hover {
-    transform: translateY(-7px);
+/* 5. Reusable cards for skills, education, projects and certificates */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .card {
-    text-align: center;
-}
-
-.card i {
-    color: #ff004f;
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-.card h3,
-.project-card h3 {
-    margin-bottom: 12px;
-}
-
-.card p,
-.project-card p {
-    color: #b5b5b5;
-}
-
-.project-card .technology {
-    color: #ff668f;
-    margin: 15px 0;
-}
-
-.project-card a {
-    color: #ff004f;
-    text-decoration: none;
-}
-
-.project-card a:hover {
-    text-decoration: underline;
-}
-
-
-/* Education */
-
-.education-box {
+    flex: 1 1 250px;
+    min-width: 0;
     background-color: #1d1d1d;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-left: 4px solid #ff004f;
-    border-radius: 5px;
-}
-
-.education-box p {
-    color: #b5b5b5;
-}
-
-
-/* Certificates */
-
-.certificate-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.certificate {
-    background-color: #1d1d1d;
-    padding: 25px;
+    border: 1px solid #353535;
+    padding: 24px;
     border-radius: 8px;
 }
 
-.certificate p {
-    color: #b5b5b5;
-    margin-top: 10px;
+.card h3 {
+    font-size: 20px;
 }
 
+.card p:last-child {
+    margin-bottom: 0;
+}
 
-/* Contact */
+.card .technology {
+    color: #ff8bab;
+    font-size: 14px;
+}
 
-.contact-content {
+.education-card {
+    border-left: 4px solid #ff668f;
+    margin-bottom: 15px;
+}
+
+/* 6. Contact and footer */
+.contact-content, footer {
     text-align: center;
 }
-
-.contact-content p {
-    margin: 15px 0;
-    font-size: 18px;
-}
-
-.contact-content p i {
-    color: #ff004f;
-    margin-right: 10px;
-}
-
-.contact-content p a {
-    text-decoration: none;
-}
-
-.social-links {
-    margin-top: 25px;
-}
-
-.social-links a {
-    color: #b5b5b5;
-    font-size: 32px;
-    margin: 0 10px;
-}
-
-.social-links a:hover {
-    color: #ff004f;
-}
-
-
-/* Footer */
 
 footer {
     background-color: #111111;
-    text-align: center;
-    color: #b5b5b5;
-    padding: 20px;
+    padding: 22px;
 }
 
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
 
-/* Mobile Design */
+/* 7. Mobile layout: styles change when the screen is narrow. */
+@media (max-width: 850px) {
+    html {
+        scroll-padding-top: 75px;
+    }
 
-@media screen and (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
 
-    .container {
-        width: 90%;
+    #menu-button {
+        display: block;
+    }
+
+    #menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding-bottom: 12px;
+    }
+
+    #menu.open {
+        display: flex;
+    }
+
+    #menu a {
+        display: block;
+        padding: 8px 0;
     }
 
     section {
-        padding: 70px 0;
+        padding: 50px 0;
     }
 
-    .menu-button {
-        display: block;
-    }
-
-    nav ul {
-        position: fixed;
-        top: 0;
-        right: -220px;
-        width: 220px;
-        height: 100vh;
-        background-color: #ff004f;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 70px 30px;
-        transition: right 0.3s;
-    }
-
-    nav ul li {
-        margin-bottom: 15px;
-    }
-
-    nav ul li a:hover {
-        color: white;
-    }
-
-    .close-button {
-        display: block;
-        position: absolute;
-        top: 20px;
-        right: 25px;
-    }
-
-    .home-content h1 {
+    .home h1 {
         font-size: 42px;
     }
 
-    .about-content {
+    .about-content, .cards {
         flex-direction: column;
     }
 
-    .about-image,
-    .about-text {
-        width: 100%;
+    .card {
+        flex: auto;
     }
+}
 
-    .about-image img {
-        max-width: 320px;
-        display: block;
-        margin: auto;
-    }
-
-    .card-container,
-    .certificate-list {
-        grid-template-columns: 1fr;
-    }
-
-    .section-title {
-        font-size: 30px;
+/* Respect the user's device setting for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
